@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" width="100%">
+  <defs>
+    <style>
+      @keyframes drawLine {
+        0% { stroke-dashoffset: 600; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @keyframes fadeNode {
+        0%, 30% { opacity: 0; r: 0; }
+        50% { opacity: 1; r: 4.5; }
+        100% { opacity: 1; r: 4.5; }
+      }
+      @keyframes pulseNode {
+        0%, 100% { opacity: 0.6; }
+        50% { opacity: 1; }
+      }
+      @keyframes drift {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-6px); }
+        100% { transform: translateY(0px); }
+      }
+      .draw { stroke-dasharray: 600; animation: drawLine 6s ease-out forwards; }
+      .node-appear { animation: fadeNode 4s ease-out forwards; }
+      .node-pulse { animation: pulseNode 3s ease-in-out infinite; }
+      .float { animation: drift 8s ease-in-out infinite; }
+      .float-delay { animation: drift 8s ease-in-out 2s infinite; }
+
+      @media (prefers-color-scheme: light) {
+        .bg { fill: #FAFAFA; }
+        .grid-dot { fill: #D4D4D8; }
+        .axis { stroke: #D4D4D8; }
+        .curve-main { stroke: #0284C7; }
+        .curve-shadow { stroke: #0284C7; }
+        .node-fill { fill: #0284C7; }
+        .node-accent { fill: #059669; }
+        .label-primary { fill: #18181B; }
+        .label-secondary { fill: #71717A; }
+        .label-accent { fill: #0284C7; }
+        .label-muted { fill: #A1A1AA; }
+        .metric-bg { fill: #F4F4F5; stroke: #E4E4E7; }
+        .tag-bg { fill: #F4F4F5; stroke: #D4D4D8; }
+        .tag-text { fill: #3F3F46; }
+        .divider { stroke: #E4E4E7; }
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .bg { fill: #0A0A0A; }
+        .grid-dot { fill: #27272A; }
+        .axis { stroke: #27272A; }
+        .curve-main { stroke: #38BDF8; }
+        .curve-shadow { stroke: #38BDF8; }
+        .node-fill { fill: #38BDF8; }
+        .node-accent { fill: #34D399; }
+        .label-primary { fill: #FAFAFA; }
+        .label-secondary { fill: #A1A1AA; }
+        .label-accent { fill: #38BDF8; }
+        .label-muted { fill: #52525B; }
+        .metric-bg { fill: #18181B; stroke: #27272A; }
+        .tag-bg { fill: #18181B; stroke: #3F3F46; }
+        .tag-text { fill: #D4D4D8; }
+        .divider { stroke: #27272A; }
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="840" height="320" class="bg"/>
+
+  <!-- Dot Grid Pattern (sparse, editorial) -->
+  <g class="grid-dot">
+    <!-- Row pattern across the visualization area -->
+    <circle cx="460" cy="40" r="1"/><circle cx="500" cy="40" r="1"/><circle cx="540" cy="40" r="1"/><circle cx="580" cy="40" r="1"/><circle cx="620" cy="40" r="1"/><circle cx="660" cy="40" r="1"/><circle cx="700" cy="40" r="1"/><circle cx="740" cy="40" r="1"/><circle cx="780" cy="40" r="1"/>
+    <circle cx="460" cy="80" r="1"/><circle cx="500" cy="80" r="1"/><circle cx="540" cy="80" r="1"/><circle cx="580" cy="80" r="1"/><circle cx="620" cy="80" r="1"/><circle cx="660" cy="80" r="1"/><circle cx="700" cy="80" r="1"/><circle cx="740" cy="80" r="1"/><circle cx="780" cy="80" r="1"/>
+    <circle cx="460" cy="120" r="1"/><circle cx="500" cy="120" r="1"/><circle cx="540" cy="120" r="1"/><circle cx="580" cy="120" r="1"/><circle cx="620" cy="120" r="1"/><circle cx="660" cy="120" r="1"/><circle cx="700" cy="120" r="1"/><circle cx="740" cy="120" r="1"/><circle cx="780" cy="120" r="1"/>
+    <circle cx="460" cy="160" r="1"/><circle cx="500" cy="160" r="1"/><circle cx="540" cy="160" r="1"/><circle cx="580" cy="160" r="1"/><circle cx="620" cy="160" r="1"/><circle cx="660" cy="160" r="1"/><circle cx="700" cy="160" r="1"/><circle cx="740" cy="160" r="1"/><circle cx="780" cy="160" r="1"/>
+    <circle cx="460" cy="200" r="1"/><circle cx="500" cy="200" r="1"/><circle cx="540" cy="200" r="1"/><circle cx="580" cy="200" r="1"/><circle cx="620" cy="200" r="1"/><circle cx="660" cy="200" r="1"/><circle cx="700" cy="200" r="1"/><circle cx="740" cy="200" r="1"/><circle cx="780" cy="200" r="1"/>
+    <circle cx="460" cy="240" r="1"/><circle cx="500" cy="240" r="1"/><circle cx="540" cy="240" r="1"/><circle cx="580" cy="240" r="1"/><circle cx="620" cy="240" r="1"/><circle cx="660" cy="240" r="1"/><circle cx="700" cy="240" r="1"/><circle cx="740" cy="240" r="1"/><circle cx="780" cy="240" r="1"/>
+  </g>
+
+  <!-- LEFT SIDE: Identity Typography -->
+  <text x="40" y="72" class="label-primary" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="36" font-weight="800" letter-spacing="-1">Haidar Labib Izzakif</text>
+
+  <text x="40" y="108" class="label-accent" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace" font-size="14" font-weight="600" letter-spacing="2">DATA SCIENCE GRADUATE</text>
+
+  <line x1="40" y1="128" x2="200" y2="128" class="divider" stroke-width="1"/>
+
+  <text x="40" y="158" class="label-secondary" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400">
+    Data Science graduate with practical experience in
+  </text>
+  <text x="40" y="178" class="label-secondary" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400">
+    analytics, econometric modeling, machine learning
+  </text>
+  <text x="40" y="198" class="label-secondary" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400">
+    pipelines, and data system engineering.
+  </text>
+
+  <!-- Small metadata -->
+  <text x="40" y="236" class="label-muted" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500">Bekasi, Indonesia</text>
+  <text x="170" y="236" class="label-muted" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500">GPA 3.61 / 4.00</text>
+
+  <!-- Pillar tags -->
+  <g transform="translate(40, 258)">
+    <rect x="0" y="0" width="92" height="24" rx="4" class="tag-bg" stroke-width="1"/>
+    <text x="46" y="16" text-anchor="middle" class="tag-text" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600">Analytics</text>
+
+    <rect x="100" y="0" width="68" height="24" rx="4" class="tag-bg" stroke-width="1"/>
+    <text x="134" y="16" text-anchor="middle" class="tag-text" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600">ML</text>
+
+    <rect x="176" y="0" width="108" height="24" rx="4" class="tag-bg" stroke-width="1"/>
+    <text x="230" y="16" text-anchor="middle" class="tag-text" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600">Engineering</text>
+
+    <rect x="292" y="0" width="108" height="24" rx="4" class="tag-bg" stroke-width="1"/>
+    <text x="346" y="16" text-anchor="middle" class="tag-text" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600">Management</text>
+  </g>
+
+  <!-- RIGHT SIDE: Animated analytical visualization -->
+  <!-- Axis lines -->
+  <line x1="480" y1="250" x2="800" y2="250" class="axis" stroke-width="1"/>
+  <line x1="480" y1="50" x2="480" y2="250" class="axis" stroke-width="1"/>
+
+  <!-- Axis tick labels -->
+  <text x="475" y="250" text-anchor="end" class="label-muted" font-family="'JetBrains Mono', monospace" font-size="8">0</text>
+  <text x="475" y="190" text-anchor="end" class="label-muted" font-family="'JetBrains Mono', monospace" font-size="8">Q</text>
+  <text x="475" y="130" text-anchor="end" class="label-muted" font-family="'JetBrains Mono', monospace" font-size="8">2Q</text>
+  <text x="475" y="70" text-anchor="end" class="label-muted" font-family="'JetBrains Mono', monospace" font-size="8">3Q</text>
+
+  <!-- Data scatter points (static background) -->
+  <g class="node-fill" opacity="0.25">
+    <circle cx="500" cy="210" r="2.5"/><circle cx="515" cy="195" r="2"/><circle cx="530" cy="220" r="2.5"/>
+    <circle cx="548" cy="180" r="2"/><circle cx="560" cy="200" r="2.5"/><circle cx="578" cy="165" r="2"/>
+    <circle cx="595" cy="175" r="2.5"/><circle cx="612" cy="140" r="2"/><circle cx="628" cy="155" r="2.5"/>
+    <circle cx="645" cy="120" r="2"/><circle cx="660" cy="135" r="2.5"/><circle cx="678" cy="100" r="2"/>
+    <circle cx="695" cy="115" r="2.5"/><circle cx="712" cy="88" r="2"/><circle cx="730" cy="95" r="2.5"/>
+    <circle cx="748" cy="75" r="2"/><circle cx="765" cy="85" r="2.5"/><circle cx="780" cy="65" r="2"/>
+  </g>
+
+  <!-- Animated regression curve (the hero animation) -->
+  <path d="M 490 225 C 540 200, 580 180, 620 145 S 700 90, 790 60" fill="none" class="curve-shadow draw" stroke-width="8" opacity="0.08"/>
+  <path d="M 490 225 C 540 200, 580 180, 620 145 S 700 90, 790 60" fill="none" class="curve-main draw" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Animated key data nodes appearing along the curve -->
+  <circle cx="540" cy="195" r="0" class="node-fill node-appear float" style="animation-delay: 1s"/>
+  <circle cx="620" cy="145" r="0" class="node-accent node-appear float-delay" style="animation-delay: 2s"/>
+  <circle cx="710" cy="92" r="0" class="node-fill node-appear float" style="animation-delay: 3s"/>
+  <circle cx="790" cy="60" r="0" class="node-accent node-appear node-pulse" style="animation-delay: 4s"/>
+
+  <!-- Tiny annotation on final node -->
+  <g opacity="0" class="node-appear" style="animation-delay: 4.5s">
+    <text x="775" y="52" class="label-accent" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">INSIGHT</text>
+  </g>
+
+  <!-- Flow labels beneath axis -->
+  <text x="500" y="268" class="label-muted" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="500">DATA</text>
+  <text x="610" y="268" class="label-muted" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="500">ANALYSIS</text>
+  <text x="710" y="268" class="label-muted" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="500">MODEL</text>
+
+  <!-- Bottom edge line -->
+  <line x1="0" y1="319" x2="840" y2="319" class="divider" stroke-width="1"/>
+</svg>

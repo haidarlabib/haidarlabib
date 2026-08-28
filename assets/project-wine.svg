@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" width="100%">
+  <defs>
+    <style>
+      @media (prefers-color-scheme: light) {
+        .wn-bg { fill: #FAFAFA; } .wn-border { stroke: #E4E4E7; } .wn-axis { stroke: #E4E4E7; }
+        .wn-accent { fill: #059669; stroke: #059669; } .wn-label { fill: #18181B; }
+        .wn-sub { fill: #71717A; } .wn-muted { fill: #A1A1AA; }
+        .wn-metric-bg { fill: #F4F4F5; stroke: #E4E4E7; } .wn-bar { fill: #0284C7; }
+        .wn-bar-alt { fill: #059669; } .wn-grid { stroke: #E4E4E7; }
+      }
+      @media (prefers-color-scheme: dark) {
+        .wn-bg { fill: #0A0A0A; } .wn-border { stroke: #27272A; } .wn-axis { stroke: #27272A; }
+        .wn-accent { fill: #34D399; stroke: #34D399; } .wn-label { fill: #FAFAFA; }
+        .wn-sub { fill: #A1A1AA; } .wn-muted { fill: #52525B; }
+        .wn-metric-bg { fill: #18181B; stroke: #27272A; } .wn-bar { fill: #38BDF8; }
+        .wn-bar-alt { fill: #34D399; } .wn-grid { stroke: #27272A; }
+      }
+    </style>
+  </defs>
+
+  <rect width="680" height="240" rx="8" class="wn-bg wn-border" stroke-width="1"/>
+
+  <!-- Feature importance horizontal bars (left side) -->
+  <g transform="translate(30, 28)">
+    <text x="0" y="12" class="wn-muted" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600">FEATURE ODDS RATIOS</text>
+
+    <!-- Residual Sugar -->
+    <text x="0" y="42" class="wn-sub" font-family="'JetBrains Mono', monospace" font-size="9">residual sugar</text>
+    <rect x="110" y="32" width="180" height="14" rx="2" class="wn-bar" opacity="0.8"/>
+    <text x="296" y="44" class="wn-label" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">+171.8%</text>
+
+    <!-- Alcohol -->
+    <text x="0" y="68" class="wn-sub" font-family="'JetBrains Mono', monospace" font-size="9">alcohol</text>
+    <rect x="110" y="58" width="120" height="14" rx="2" class="wn-bar" opacity="0.6"/>
+    <text x="236" y="70" class="wn-label" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">+96.2%</text>
+
+    <!-- pH -->
+    <text x="0" y="94" class="wn-sub" font-family="'JetBrains Mono', monospace" font-size="9">pH</text>
+    <rect x="110" y="84" width="80" height="14" rx="2" class="wn-bar" opacity="0.45"/>
+
+    <!-- Density (negative) -->
+    <text x="0" y="120" class="wn-sub" font-family="'JetBrains Mono', monospace" font-size="9">density</text>
+    <rect x="110" y="110" width="160" height="14" rx="2" class="wn-bar-alt" opacity="0.7"/>
+    <text x="276" y="122" class="wn-label" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">&#8722;75.3%</text>
+
+    <!-- Volatile acidity (negative) -->
+    <text x="0" y="146" class="wn-sub" font-family="'JetBrains Mono', monospace" font-size="9">volatile acid</text>
+    <rect x="110" y="136" width="60" height="14" rx="2" class="wn-bar-alt" opacity="0.4"/>
+  </g>
+
+  <!-- Right side: key metrics -->
+  <g transform="translate(440, 28)">
+    <rect x="0" y="0" width="215" height="62" rx="6" class="wn-metric-bg" stroke-width="1"/>
+    <text x="16" y="20" class="wn-muted" font-family="'JetBrains Mono', monospace" font-size="8">ROC-AUC</text>
+    <text x="16" y="48" class="wn-accent" font-family="'JetBrains Mono', monospace" font-size="28" font-weight="800" stroke="none">82.36%</text>
+  </g>
+
+  <g transform="translate(440, 104)">
+    <rect x="0" y="0" width="103" height="42" rx="6" class="wn-metric-bg" stroke-width="1"/>
+    <text x="12" y="16" class="wn-muted" font-family="'JetBrains Mono', monospace" font-size="8">ACCURACY</text>
+    <text x="12" y="34" class="wn-label" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700">82.47%</text>
+  </g>
+  <g transform="translate(553, 104)">
+    <rect x="0" y="0" width="103" height="42" rx="6" class="wn-metric-bg" stroke-width="1"/>
+    <text x="12" y="16" class="wn-muted" font-family="'JetBrains Mono', monospace" font-size="8">SPECIFICITY</text>
+    <text x="12" y="34" class="wn-label" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700">94.6%</text>
+  </g>
+
+  <g transform="translate(440, 162)">
+    <text x="0" y="12" class="wn-muted" font-family="'JetBrains Mono', monospace" font-size="8">DATASET</text>
+    <text x="0" y="30" class="wn-sub" font-family="'JetBrains Mono', monospace" font-size="10">3,961 observations</text>
+    <text x="0" y="48" class="wn-sub" font-family="'JetBrains Mono', monospace" font-size="10">11 physicochemical features</text>
+    <text x="0" y="66" class="wn-sub" font-family="'JetBrains Mono', monospace" font-size="10">Logistic Regression + Streamlit</text>
+  </g>
+</svg>

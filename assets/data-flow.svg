@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 56" width="100%">
+  <defs>
+    <style>
+      @media (prefers-color-scheme: light) {
+        .df-label { fill: #18181B; } .df-arrow { fill: #D4D4D8; } .df-muted { fill: #A1A1AA; }
+      }
+      @media (prefers-color-scheme: dark) {
+        .df-label { fill: #FAFAFA; } .df-arrow { fill: #3F3F46; } .df-muted { fill: #52525B; }
+      }
+    </style>
+  </defs>
+
+  <text x="30" y="34" class="df-label" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700">RAW DATA</text>
+  <text x="168" y="34" class="df-arrow" font-family="'JetBrains Mono', monospace" font-size="16">&#8594;</text>
+  <text x="195" y="34" class="df-label" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700">ANALYSIS</text>
+  <text x="320" y="34" class="df-arrow" font-family="'JetBrains Mono', monospace" font-size="16">&#8594;</text>
+  <text x="347" y="34" class="df-label" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700">MODEL</text>
+  <text x="440" y="34" class="df-arrow" font-family="'JetBrains Mono', monospace" font-size="16">&#8594;</text>
+  <text x="467" y="34" class="df-label" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700">INSIGHT</text>
+</svg>

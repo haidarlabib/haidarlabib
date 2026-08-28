@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" width="100%">
+  <defs>
+    <style>
+      @keyframes connectLine { 0% { stroke-dashoffset: 200; } 100% { stroke-dashoffset: 0; } }
+      @keyframes nodeGrow { 0% { r: 0; opacity: 0; } 100% { r: 1; opacity: 1; } }
+      .bk-connect { stroke-dasharray: 200; animation: connectLine 3s ease-out forwards; }
+      @media (prefers-color-scheme: light) {
+        .bk-bg { fill: #FAFAFA; } .bk-border { stroke: #E4E4E7; }
+        .bk-node-primary { fill: #0284C7; } .bk-node-secondary { fill: #D4D4D8; }
+        .bk-edge { stroke: #0284C7; } .bk-edge-weak { stroke: #D4D4D8; }
+        .bk-label { fill: #18181B; } .bk-sub { fill: #71717A; } .bk-accent { fill: #0284C7; }
+        .bk-muted { fill: #A1A1AA; } .bk-metric-bg { fill: #F4F4F5; stroke: #E4E4E7; }
+      }
+      @media (prefers-color-scheme: dark) {
+        .bk-bg { fill: #0A0A0A; } .bk-border { stroke: #27272A; }
+        .bk-node-primary { fill: #38BDF8; } .bk-node-secondary { fill: #3F3F46; }
+        .bk-edge { stroke: #38BDF8; } .bk-edge-weak { stroke: #3F3F46; }
+        .bk-label { fill: #FAFAFA; } .bk-sub { fill: #A1A1AA; } .bk-accent { fill: #38BDF8; }
+        .bk-muted { fill: #52525B; } .bk-metric-bg { fill: #18181B; stroke: #27272A; }
+      }
+    </style>
+  </defs>
+
+  <rect width="680" height="240" rx="8" class="bk-bg bk-border" stroke-width="1"/>
+
+  <!-- Association Network Graph (left side) -->
+  <!-- Edges (connections between product nodes) -->
+  <line x1="120" y1="80" x2="220" y2="60" class="bk-edge bk-connect" stroke-width="2" opacity="0.6"/>
+  <line x1="120" y1="80" x2="200" y2="140" class="bk-edge bk-connect" stroke-width="3" opacity="0.8" style="animation-delay: 0.5s"/>
+  <line x1="220" y1="60" x2="320" y2="90" class="bk-edge bk-connect" stroke-width="2" opacity="0.5" style="animation-delay: 1s"/>
+  <line x1="200" y1="140" x2="320" y2="90" class="bk-edge bk-connect" stroke-width="2.5" opacity="0.7" style="animation-delay: 1.2s"/>
+  <line x1="200" y1="140" x2="280" y2="190" class="bk-edge bk-connect" stroke-width="1.5" opacity="0.4" style="animation-delay: 1.5s"/>
+  <line x1="320" y1="90" x2="380" y2="150" class="bk-edge bk-connect" stroke-width="2" opacity="0.6" style="animation-delay: 1.8s"/>
+  <line x1="120" y1="80" x2="80" y2="160" class="bk-edge-weak" stroke-width="1" opacity="0.3"/>
+  <line x1="280" y1="190" x2="380" y2="150" class="bk-edge-weak" stroke-width="1" opacity="0.3"/>
+
+  <!-- Product Nodes (varied sizes = frequency) -->
+  <circle cx="120" cy="80" r="14" class="bk-node-primary" opacity="0.85"/>
+  <circle cx="220" cy="60" r="10" class="bk-node-primary" opacity="0.65"/>
+  <circle cx="200" cy="140" r="12" class="bk-node-primary" opacity="0.75"/>
+  <circle cx="320" cy="90" r="11" class="bk-node-primary" opacity="0.7"/>
+  <circle cx="280" cy="190" r="8" class="bk-node-primary" opacity="0.5"/>
+  <circle cx="380" cy="150" r="9" class="bk-node-primary" opacity="0.55"/>
+  <circle cx="80" cy="160" r="6" class="bk-node-secondary" opacity="0.4"/>
+
+  <!-- Node labels -->
+  <text x="120" y="84" text-anchor="middle" fill="white" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="700">A</text>
+  <text x="220" y="64" text-anchor="middle" fill="white" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="700">B</text>
+  <text x="200" y="144" text-anchor="middle" fill="white" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="700">C</text>
+  <text x="320" y="94" text-anchor="middle" fill="white" font-family="'JetBrains Mono', monospace" font-size="7" font-weight="700">D</text>
+
+  <!-- Association metric labels on edges -->
+  <text x="170" y="105" class="bk-accent" font-family="'JetBrains Mono', monospace" font-size="7.5" font-weight="700" opacity="0.8">Lift: 2.4</text>
+
+  <!-- Right side metrics -->
+  <g transform="translate(440, 28)">
+    <rect x="0" y="0" width="215" height="52" rx="6" class="bk-metric-bg" stroke-width="1"/>
+    <text x="16" y="22" class="bk-accent" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="800">21,567+</text>
+    <text x="16" y="40" class="bk-sub" font-family="'JetBrains Mono', monospace" font-size="10">transaction records</text>
+  </g>
+
+  <g transform="translate(440, 96)">
+    <rect x="0" y="0" width="103" height="42" rx="6" class="bk-metric-bg" stroke-width="1"/>
+    <text x="12" y="18" class="bk-muted" font-family="'JetBrains Mono', monospace" font-size="8">BUNDLES</text>
+    <text x="12" y="34" class="bk-label" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="800">9</text>
+  </g>
+  <g transform="translate(553, 96)">
+    <rect x="0" y="0" width="103" height="42" rx="6" class="bk-metric-bg" stroke-width="1"/>
+    <text x="12" y="18" class="bk-muted" font-family="'JetBrains Mono', monospace" font-size="8">BONUS ITEMS</text>
+    <text x="12" y="34" class="bk-label" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="800">12</text>
+  </g>
+
+  <g transform="translate(440, 155)">
+    <text x="0" y="12" class="bk-muted" font-family="'JetBrains Mono', monospace" font-size="8">METHODOLOGY</text>
+    <text x="0" y="30" class="bk-sub" font-family="'JetBrains Mono', monospace" font-size="10">Support &#8226; Confidence &#8226; Lift</text>
+    <text x="0" y="48" class="bk-sub" font-family="'JetBrains Mono', monospace" font-size="10">KNIME workflow</text>
+    <text x="0" y="66" class="bk-sub" font-family="'JetBrains Mono', monospace" font-size="10">Temporal purchasing patterns</text>
+  </g>
+</svg>

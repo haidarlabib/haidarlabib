@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="100%">
+  <defs>
+    <style>
+      @keyframes drawCurve { 0% { stroke-dashoffset: 500; } 100% { stroke-dashoffset: 0; } }
+      .el-draw { stroke-dasharray: 500; animation: drawCurve 4s ease-out forwards; }
+      @media (prefers-color-scheme: light) {
+        .el-bg { fill: #FAFAFA; } .el-border { stroke: #E4E4E7; } .el-axis { stroke: #D4D4D8; }
+        .el-demand { stroke: #0284C7; } .el-forecast { stroke: #059669; }
+        .el-label { fill: #18181B; } .el-sub { fill: #71717A; } .el-accent { fill: #0284C7; }
+        .el-green { fill: #059669; } .el-dot { fill: #0284C7; } .el-dot-g { fill: #059669; }
+        .el-metric-bg { fill: #F4F4F5; stroke: #E4E4E7; } .el-muted { fill: #A1A1AA; }
+      }
+      @media (prefers-color-scheme: dark) {
+        .el-bg { fill: #0A0A0A; } .el-border { stroke: #27272A; } .el-axis { stroke: #27272A; }
+        .el-demand { stroke: #38BDF8; } .el-forecast { stroke: #34D399; }
+        .el-label { fill: #FAFAFA; } .el-sub { fill: #A1A1AA; } .el-accent { fill: #38BDF8; }
+        .el-green { fill: #34D399; } .el-dot { fill: #38BDF8; } .el-dot-g { fill: #34D399; }
+        .el-metric-bg { fill: #18181B; stroke: #27272A; } .el-muted { fill: #52525B; }
+      }
+    </style>
+  </defs>
+
+  <rect width="680" height="260" rx="8" class="el-bg el-border" stroke-width="1"/>
+
+  <!-- Chart area -->
+  <line x1="60" y1="30" x2="60" y2="200" class="el-axis" stroke-width="1"/>
+  <line x1="60" y1="200" x2="420" y2="200" class="el-axis" stroke-width="1"/>
+
+  <!-- Y-axis label -->
+  <text x="20" y="120" class="el-muted" font-family="'JetBrains Mono', monospace" font-size="9" transform="rotate(-90, 20, 120)" text-anchor="middle">DEMAND (Q)</text>
+  <!-- X-axis label -->
+  <text x="240" y="220" class="el-muted" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">PRICE (P)</text>
+
+  <!-- Demand curve (downward sloping — price elasticity) -->
+  <path d="M 75 50 C 120 55, 180 90, 230 130 S 340 180, 410 195" fill="none" class="el-demand el-draw" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Forecast curve (dashed, slightly offset) -->
+  <path d="M 75 65 C 130 72, 190 105, 245 140 S 350 185, 410 198" fill="none" class="el-forecast" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.7"/>
+
+  <!-- Data scatter -->
+  <circle cx="95" cy="55" r="3" class="el-dot" opacity="0.5"/>
+  <circle cx="140" cy="72" r="3" class="el-dot" opacity="0.5"/>
+  <circle cx="185" cy="100" r="3" class="el-dot" opacity="0.5"/>
+  <circle cx="230" cy="130" r="3" class="el-dot" opacity="0.5"/>
+  <circle cx="280" cy="152" r="3" class="el-dot" opacity="0.5"/>
+  <circle cx="330" cy="172" r="3" class="el-dot" opacity="0.5"/>
+  <circle cx="380" cy="188" r="3" class="el-dot" opacity="0.5"/>
+
+  <!-- Simulation markers (+5%, +10%, +15%) -->
+  <g>
+    <line x1="185" y1="100" x2="185" y2="200" class="el-axis" stroke-width="0.75" stroke-dasharray="3 3"/>
+    <text x="185" y="232" class="el-accent" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="middle" font-weight="700">+5%</text>
+  </g>
+  <g>
+    <line x1="280" y1="152" x2="280" y2="200" class="el-axis" stroke-width="0.75" stroke-dasharray="3 3"/>
+    <text x="280" y="232" class="el-accent" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="middle" font-weight="700">+10%</text>
+  </g>
+  <g>
+    <line x1="380" y1="188" x2="380" y2="200" class="el-axis" stroke-width="0.75" stroke-dasharray="3 3"/>
+    <text x="380" y="232" class="el-accent" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="middle" font-weight="700">+15%</text>
+  </g>
+
+  <!-- Right side metrics -->
+  <g transform="translate(448, 28)">
+    <rect x="0" y="0" width="210" height="52" rx="6" class="el-metric-bg" stroke-width="1"/>
+    <text x="16" y="22" class="el-accent" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="800">6,203</text>
+    <text x="16" y="40" class="el-sub" font-family="'JetBrains Mono', monospace" font-size="10">cleaned transactions</text>
+  </g>
+
+  <g transform="translate(448, 92)">
+    <rect x="0" y="0" width="100" height="42" rx="6" class="el-metric-bg" stroke-width="1"/>
+    <text x="12" y="18" class="el-muted" font-family="'JetBrains Mono', monospace" font-size="8">MODEL</text>
+    <text x="12" y="34" class="el-label" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">Log-Log</text>
+  </g>
+  <g transform="translate(558, 92)">
+    <rect x="0" y="0" width="100" height="42" rx="6" class="el-metric-bg" stroke-width="1"/>
+    <text x="12" y="18" class="el-muted" font-family="'JetBrains Mono', monospace" font-size="8">FORECAST</text>
+    <text x="12" y="34" class="el-green" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">Semi-Log</text>
+  </g>
+
+  <g transform="translate(448, 148)">
+    <text x="0" y="12" class="el-muted" font-family="'JetBrains Mono', monospace" font-size="8">EVALUATION</text>
+    <text x="0" y="30" class="el-sub" font-family="'JetBrains Mono', monospace" font-size="10">MAE &#8226; RMSE &#8226; MAPE</text>
+    <text x="0" y="48" class="el-sub" font-family="'JetBrains Mono', monospace" font-size="10">5 product categories</text>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(448, 210)">
+    <line x1="0" y1="8" x2="18" y2="8" class="el-demand" stroke-width="2"/>
+    <text x="24" y="12" class="el-sub" font-family="'JetBrains Mono', monospace" font-size="9">Elasticity</text>
+    <line x1="100" y1="8" x2="118" y2="8" class="el-forecast" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="124" y="12" class="el-sub" font-family="'JetBrains Mono', monospace" font-size="9">Forecast</text>
+  </g>
+</svg>
